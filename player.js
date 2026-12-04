@@ -56,7 +56,7 @@ function render() {
       <div class="q"><span class="label">איך לפנות לדמות?</span><div class="seg" role="group"><button data-a="g" data-v="m" aria-pressed="${g !== "f"}">בלשון זכר</button><button data-a="g" data-v="f" aria-pressed="${g === "f"}">בלשון נקבה</button></div></div>
       <div class="q"><label for="pf-who">${esc(gt(CH.who, g))}</label>${ta('id="pf-who" data-k="who"', f.who, 4)}</div>
       ${CH.questions.map((qq, i) => `<div class="q"><label for="pf-a${i}">${i + 1}. ${esc(gt(qq.q, g))}</label>${ta(`id="pf-a${i}" data-ai="${i}"`, (f.answers || [])[i])}</div>`).join("")}
-      <div class="q secret"><label for="pf-secret">${esc(gt(CH.secret, g))}</label><span class="hint">רק המנחה יראה את זה. אף שחקן אחר לא.</span>${ta('id="pf-secret" data-k="secret"', f.secret)}</div>
+      <div class="q secret"><label for="pf-secret">${esc(gt(CH.secret, g))}</label>${ta('id="pf-secret" data-k="secret"', f.secret)}</div>
       <div><button class="btn primary" data-a="submit" style="padding:12px 22px;font-size:1.05rem">שליחה למנחה</button></div>
       <p class="muted" style="font-size:.85rem">התשובות נשמרות בטלפון שלך, אז אפשר לחזור ולערוך ולשלוח שוב.</p>
     </div></div></div>`;
