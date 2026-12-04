@@ -40,8 +40,7 @@ function render() {
         <h2>שלחו את השאלון למנחה</h2>
         <p class="muted">${esc(f.name)}. שלחו למנחה את ההודעה הזו בוואטסאפ. אם תשנו תשובות, פשוט שלחו שוב.</p>
         <div class="row">
-          ${navigator.share ? `<button class="btn primary" data-a="share">שליחה…</button>` : ""}
-          <a class="btn ${navigator.share ? "" : "primary"}" href="https://wa.me/?text=${encodeURIComponent(message())}" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+          <a class="btn primary" href="https://wa.me/?text=${encodeURIComponent(message())}" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
           <button class="btn" data-a="copy">העתקה</button>
         </div>
         <div class="code-box" id="codebox">${esc(message())}</div>
@@ -77,7 +76,6 @@ document.addEventListener("click", async (e) => {
     mode = "send"; render(); scrollTo({ top: 0 });
   }
   else if (k === "back") { mode = "edit"; render(); }
-  else if (k === "share") { try { await navigator.share({ text: message() }); } catch {} }
   else if (k === "copy") {
     try { await navigator.clipboard.writeText(message()); toast("הועתק"); }
     catch { const r = document.createRange(); r.selectNodeContents($("#codebox")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("סמנו והעתיקו ידנית"); }
