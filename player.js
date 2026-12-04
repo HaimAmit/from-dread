@@ -24,7 +24,7 @@ function code() {
   const payload = { v: 2, pid: f.pid, name: f.name, gender: f.gender, who: f.who, secret: f.secret, answers: CH.questions.map((_, i) => (f.answers || [])[i] || "") };
   return "FROM1:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
 }
-const message = () => `השאלון של ${f.name} למשחק From. הדביקו את כל ההודעה בערכת המנחה:\n${code()}`;
+const message = () => `השאלון של ${f.name} למשחק From:\n${code()}`;
 
 function render() {
   const g = f.gender;
