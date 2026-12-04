@@ -11,6 +11,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(f)); } catch
 let f = load() || {};
 f = { pid: f.pid || Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: "", gender: "m", who: "", secret: "", answers: [], ...f };
 if (f.v !== 2) { f.answers = []; f.v = 2; }
+// Answers are stored by position, so dropping the old survival question (8) would shift everything after it.
+if (f.qv !== 3) { if ((f.answers || []).length > 7) f.answers.splice(7, 1); f.qv = 3; save(); }
 let mode = "edit";
 
 function toast(msg) {
