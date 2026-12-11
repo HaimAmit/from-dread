@@ -107,6 +107,8 @@ textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
 .map .fallen-b { stroke: #5a4127; stroke-width: 3; stroke-linecap: round; }
 .map .ink { fill: var(--m-ink); font-family: var(--font-display); }
 .map .loc { cursor: pointer; }
+.map .loc, .map [data-layer] { transition: opacity 1.2s ease; }
+.map .loc.off, .map [data-layer].off { opacity: 0; pointer-events: none; }
 .map .loc text { fill: var(--m-ink); font-family: var(--font-body); font-weight: 700; font-size: 15px; paint-order: stroke; stroke: var(--m-halo); stroke-width: 4px; stroke-linejoin: round; }
 .map .loc .dot { fill: var(--m-loc); }
 .map .loc .ring { fill: none; stroke: var(--m-loc-ring); stroke-width: 1.5; opacity: .6; }
